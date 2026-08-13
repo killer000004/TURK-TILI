@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Türkçe Öğren — Turk tilini o'rganish</title>
+<meta name="description" content="Suxrobbek bilan turk tilini o'rganing — ovozli suhbat, talaffuz tekshiruvi, kunlik so'zlar va testlar">
+<meta name="theme-color" content="#0f2027">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Türkçe Öğren">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root {
+    --bg1: #0f2027;
+    --bg2: #203a43;
+    --bg3: #2c5364;
+    --accent: #00c6a7;
+    --accent2: #1e4e8c;
+    --red: #c0392b;
+    --text: #eef4f8;
+    --muted: #9fb3c8;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    background: rgba(0,0,0,0.25);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.18);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(6px);
+  }
+  nav button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  nav button:hover { border-color: var(--accent); color: var(--accent); }
+  nav button.active {
+    background: var(--accent);
+    color: #06241d;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  main { max-width: 900px; margin: 0 auto; padding: 20px 16px 80px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ===== Chat ===== */
+  .chat-wrap {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 240px);
+    min-height: 420px;
+  }
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.22);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .msg {
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    animation: pop .25s ease;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+  .msg.user { align-self: flex-end; background: linear-gradient(135deg,#1e4e8c,#2c6fb0); border-bottom-right-radius: 4px; }
+  .msg.bot  { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  .msg .tr { font-size: 16px; font-weight: 600; }
+  .msg .uz { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .msg .meta { font-size: 11px; color: var(--accent); margin-top: 5px; cursor: pointer; display: inline-block; }
+
+  .listen-hint { font-size: 12px; color: var(--accent); cursor: pointer; }
+
+  .mode-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .mode-btn {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mode-btn.active { background: var(--accent); color: #06241d; border-color: var(--accent); font-weight: 600; }
+
+  .bot-lang-row { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .bot-lang-row .lang-label { font-size: 13px; color: var(--muted); }
+  .lang-btn {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-btn.active { background: var(--accent); color: #06241d; border-color: var(--accent); font-weight: 600; }
+
+  .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .quick-row button {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .quick-row button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .mic-area { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  .mic-btn {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: none; cursor: pointer; font-size: 13px; font-weight: 700;
+    color: #06241d;
+    background: radial-gradient(circle at 30% 30%, #2dffd8, var(--accent));
+    box-shadow: 0 4px 16px rgba(0,198,167,.4);
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .mic-btn:hover { transform: scale(1.06); }
+  .mic-btn.listening { animation: pulse 1.1s infinite; background: radial-gradient(circle at 30% 30%, #ff8a7a, #d63031); color: #fff; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(214,48,49,.55); }
+    70% { box-shadow: 0 0 0 18px rgba(214,48,49,0); }
+    100% { box-shadow: 0 0 0 0 rgba(214,48,49,0); }
+  }
+  .mic-status { font-size: 14px; color: var(--muted); }
+  .mic-status.live { color: var(--accent); font-style: italic; }
+  .mic-sub { display: flex; flex-direction: column; gap: 4px; }
+
+  .text-area { display: flex; gap: 8px; margin-top: 12px; }
+  .text-area input {
+    flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 14px;
+  }
+  .text-area input:focus { outline: none; border-color: var(--accent); }
+  .text-area input::placeholder { color: var(--muted); }
+  .text-area button {
+    background: var(--accent); color: #06241d; border: none; border-radius: 10px;
+    padding: 0 20px; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .text-area button:hover { filter: brightness(1.1); }
+
+  #assignText {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 14px; resize: vertical;
+    font-family: inherit;
+  }
+  #assignText:focus { outline: none; border-color: var(--accent); }
+
+  /* ===== Pronunciation ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card h3 { margin-bottom: 10px; color: var(--accent); }
+  .practice-list { display: grid; gap: 10px; }
+  .p-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 14px; cursor: pointer; transition: border-color .2s;
+  }
+  .p-item:hover { border-color: var(--accent); }
+  .p-item .tr { font-weight: 600; }
+  .p-item .uz { font-size: 12px; color: var(--muted); }
+  .p-item.selected { border-color: var(--accent); background: rgba(0,198,167,0.08); }
+
+  .score-ring {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .score-num {
+    font-size: 34px; font-weight: 800;
+  }
+  .score-bar {
+    flex: 1; min-width: 160px; height: 12px; border-radius: 6px;
+    background: rgba(255,255,255,0.12); overflow: hidden;
+  }
+  .score-fill { height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg,#2dffd8,var(--accent)); transition: width .6s; }
+
+  .words-compare { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .w { padding: 4px 10px; border-radius: 8px; font-size: 15px; }
+  .w.good { background: rgba(46,204,113,.25); color: #7ceba8; border: 1px solid rgba(46,204,113,.5); }
+  .w.bad { background: rgba(214,48,49,.22); color: #ff9d92; border: 1px solid rgba(214,48,49,.5); }
+  .rec-zone {
+    background: rgba(0,0,0,0.25); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 14px; margin-top: 12px;
+    min-height: 70px;
+  }
+  .rec-zone .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+  /* ===== Lessons ===== */
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 10px; margin-bottom: 18px; }
+  .cat-btn {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; text-align: left; cursor: pointer; color: var(--text);
+    transition: border-color .2s, background .2s;
+  }
+  .cat-btn:hover { border-color: var(--accent); }
+  .cat-btn.active { background: rgba(0,198,167,.12); border-color: var(--accent); }
+  .cat-btn .c-tr { font-weight: 700; }
+  .cat-btn .c-uz { font-size: 12px; color: var(--muted); }
+
+  .vocab { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 10px; }
+  .v-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .v-item .tr { font-size: 18px; font-weight: 700; }
+  .v-item .phon { font-size: 12px; color: var(--accent); margin-top: 2px; }
+  .v-item .uz { font-size: 14px; color: var(--text); margin-top: 4px; }
+  .v-item .listen {
+    margin-top: 8px; background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+    color: var(--text); border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 13px;
+  }
+  .v-item .listen:hover { border-color: var(--accent); color: var(--accent); }
+
+  .word-day { display: flex; align-items: center; gap: 14px; }
+  .word-day .tr { font-size: 26px; font-weight: 800; color: var(--accent); }
+
+  /* ===== Quiz ===== */
+  .quiz-q { font-size: 26px; font-weight: 700; text-align: center; margin: 16px 0 6px; }
+  .quiz-hint { text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opts button {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    color: var(--text); padding: 14px; font-size: 15px; cursor: pointer; transition: all .2s;
+  }
+  .quiz-opts button:hover:not(:disabled) { border-color: var(--accent); }
+  .quiz-opts button.correct { background: rgba(46,204,113,.25); border-color: #2ecc71; }
+  .quiz-opts button.wrong { background: rgba(214,48,49,.25); border-color: #d63031; }
+  .quiz-opts button:disabled { opacity: .7; cursor: default; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+  .btn-main {
+    background: var(--accent); color: #06241d; border: none; border-radius: 10px;
+    padding: 10px 20px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 14px;
+  }
+  .btn-main:hover { filter: brightness(1.1); }
+
+  .note {
+    margin-top: 16px; font-size: 12px; color: var(--muted);
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    padding: 10px 12px; border-radius: 10px; line-height: 1.6;
+  }
+  .hidden { display: none; }
+  @media (max-width: 520px) {
+    .quiz-opts { grid-template-columns: 1fr; }
+    header h1 { font-size: 19px; }
+    nav button { padding: 7px 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Türkçe <span>Öğren</span></h1>
+  <p>Turk tilini o'rganish — ovozli suhbat, talaffuz tekshiruvi va darslar</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="chat">Suhbat</button>
+  <button data-tab="daily">Kunlik</button>
+  <button data-tab="pron">Talaffuz</button>
+  <button data-tab="lessons">Darslar</button>
+  <button data-tab="quiz">Mashq</button>
+  <button data-tab="test">Haftalik test</button>
+</nav>
+
+<main>
+
+  <!-- ================= CHAT ================= -->
+  <section id="chat" class="section active">
+    <div class="mode-row">
+      <button class="mode-btn active" data-mode="free">Erkin suhbat</button>
+      <button class="mode-btn" data-mode="exam">Imtihon suhbati (TÖMER)</button>
+    </div>
+    <div class="bot-lang-row">
+      <span class="lang-label">Suhbatdosh tili:</span>
+      <button class="lang-btn active" data-lang="tr">Türkçe</button>
+      <button class="lang-btn" data-lang="uz">O'zbekcha</button>
+    </div>
+    <div class="chat-wrap">
+      <div id="chatBox" class="chat-box"></div>
+      <div class="quick-row">
+        <button>Merhaba</button>
+        <button>Nasılsın?</button>
+        <button>Adın ne?</button>
+        <button>Teşekkür ederim</button>
+        <button>Görüşürüz</button>
+      </div>
+      <div class="mic-area">
+        <button id="micBtn" class="mic-btn">Mikrofon</button>
+        <div class="mic-sub">
+          <div id="micStatus" class="mic-status">Mikrofon tugmasini bosing va turkcha gapiring</div>
+          <div id="interim" class="mic-status"></div>
+        </div>
+      </div>
+      <div class="text-area">
+        <input id="chatInput" type="text" placeholder="O'zbekcha yoki turkcha yozing... (Enter)" autocomplete="off">
+        <button id="sendBtn">Yuborish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRONUNCIATION ================= -->
+  <section id="pron" class="section">
+    <div class="card">
+      <h3>Talaffuz mashqlari</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        Bir iborani tanlang, so'ngra mikrofonni bosib o'qing. Tizim talaffuzingizni baholaydi va xato so'zlarni ko'rsatadi.
+      </p>
+      <div id="practiceList" class="practice-list"></div>
+    </div>
+
+    <div id="practiceArea" class="card hidden">
+      <h3 id="pTargetTitle">Talaffuz</h3>
+      <div style="font-size:20px;font-weight:700;" id="pTargetTr"></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px;" id="pTargetUz"></div>
+      <button class="btn-main" onclick="speakText(document.getElementById('pTargetTr').textContent)">Namunaviy o'qish</button>
+
+      <div id="scoreBlock" class="hidden">
+        <div class="score-ring">
+          <div class="score-num" id="scoreNum">0%</div>
+          <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+        </div>
+        <div id="scoreMsg" style="font-size:14px;"></div>
+        <div class="words-compare" id="wordsCompare"></div>
+        <div class="rec-zone">
+          <div class="label">Siz aytganingiz (aniqlangan matn):</div>
+          <div id="recognizedText" style="font-size:16px;">—</div>
+        </div>
+      </div>
+
+      <div class="mic-area">
+        <button id="pMicBtn" class="mic-btn">Mikrofon</button>
+        <div class="mic-sub">
+          <div id="pMicStatus" class="mic-status">Iborani ovoz chiqarib o'qing</div>
+          <div id="pInterim" class="mic-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      Izoh: Talaffuz tekshiruvi brauzerning ovozni tanib olish texnologiyasidan (Web Speech API) foydalanadi va Chrome/Edge brauzerida yaxshi ishlaydi. Aniqlik internet tezligi va mikrofonga bog'liq. Xato deb ko'rsatilgan so'zlar haqiqiy talaffuzingiz aniq bo'lsa ham tanib olishdagi xato bo'lishi mumkin.
+    </div>
+  </section>
+
+  <!-- ================= LESSONS ================= -->
+  <section id="lessons" class="section">
+    <div class="card word-day">
+      <div>
+        <div style="font-size:12px;color:var(--muted);letter-spacing:1px;">KUN SO'ZI / GÜNÜN KELİMESİ</div>
+        <div id="wordDay" class="tr"></div>
+        <div id="wordDayUz" style="font-size:14px;color:var(--muted);"></div>
+      </div>
+      <div style="flex:1;"></div>
+      <button class="btn-main" onclick="speakText(currentWordDay)">Eshitish</button>
+    </div>
+
+    <div class="cat-grid" id="catGrid"></div>
+    <div id="vocabBox"></div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <div class="quiz-meta">
+        <span id="quizProgress">Savol 1 / 10</span>
+        <span id="quizScore">To'g'ri: 0</span>
+      </div>
+      <div class="quiz-q" id="quizQ">Merhaba</div>
+      <div class="quiz-hint" id="quizHint">Uzbekcha ma'nosini tanlang</div>
+      <div class="quiz-opts" id="quizOpts"></div>
+      <div id="quizResult" style="text-align:center;font-size:15px;margin-top:12px;min-height:22px;"></div>
+      <div style="text-align:center;">
+        <button class="btn-main" id="quizNext">Keyingi savol</button>
+      </div>
+    </div>
+    <div class="note">Mashq barcha darslardagi so'zlar asosida test tuzadi. Turkcha so'z ko'rsatiladi, siz uning o'zbekcha ma'nosini tanlaysiz.</div>
+  </section>
+
+  <!-- ================= DAILY (KUNLIK) ================= -->
+  <section id="daily" class="section">
+    <div class="card">
+      <h3>Kunlik so'zlar / Günün kelimeleri</h3>
+      <div id="dailyWordsBox" class="vocab"></div>
+      <div style="margin-top:10px;font-size:13px;color:var(--muted);" id="dailyHint"></div>
+    </div>
+
+    <div class="card" id="assignCard">
+      <h3>20:00 topshirig'i / 20:00 ödevi</h3>
+      <div id="assignStatus" style="font-size:14px;margin-bottom:10px;"></div>
+      <div id="assignContent" class="hidden">
+        <div id="assignTask" style="margin-bottom:10px;line-height:1.6;"></div>
+        <textarea id="assignText" rows="4" placeholder="Gaplaringizni shu yerga turkcha yozing..."></textarea>
+        <div style="margin-top:8px;">
+          <button class="btn-main" id="assignSend">Javobni yuborish</button>
+        </div>
+        <div id="assignResult" style="margin-top:10px;font-size:14px;line-height:1.6;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WEEKLY TEST (HAFTALIK) ================= -->
+  <section id="test" class="section">
+    <div class="card">
+      <div id="wtStart">
+        <h3>Haftalik test — 30 savol / Haftalık test</h3>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0;">
+          Test joriy haftadagi kunlik so'zlar asosida tuziladi. Savollar turkcha, javoblar ham turkcha bo'ladi.
+        </p>
+        <button class="btn-main" id="wtBegin">Testni boshlash</button>
+      </div>
+      <div id="wtBody" class="hidden">
+        <div class="quiz-meta">
+          <span id="wtProgress">Savol 1 / 30</span>
+          <span id="wtTimer">00:00</span>
+          <span id="wtScore">To'g'ri: 0</span>
+        </div>
+        <div class="quiz-q" id="wtQ">Soru</div>
+        <div class="quiz-hint" id="wtHint">Bo'sh joyga mos so'zni tanlang</div>
+        <div class="quiz-opts" id="wtOpts"></div>
+        <div id="wtResult" style="text-align:center;font-size:15px;margin-top:12px;min-height:22px;"></div>
+        <div style="text-align:center;">
+          <button class="btn-main" id="wtNext">Keyingi savol</button>
+        </div>
+      </div>
+    </div>
+    <div class="note">Test ochiq holatda turadi — istalgan vaqt "Haftalik test" bo'limidan qayta topshirishingiz mumkin. Suhbatda "test" deb yozsangiz ham testga o'tadi.</div>
+  </section>
+
+</main>
+
+<script>
+/* ============================================================
+   MA'LUMOTLAR (LU'G'AT, DARSLAR, MASHQLAR, BOT RULES)
+============================================================ */
+const LESSONS = [
+  {
+    tr: "Selamlaşma", uz: "Salomlashish",
+    items: [
+      { tr: "Merhaba", phon: "merxaba", uz: "Salom" },
+      { tr: "Günaydın", phon: "gyunaydin", uz: "Xayrli tong" },
+      { tr: "İyi akşamlar", phon: "iyi akshamlar", uz: "Xayrli kech" },
+      { tr: "İyi geceler", phon: "iyi geceler", uz: "Xayrli tun" },
+      { tr: "Nasılsın?", phon: "nasilsin", uz: "Qandaysan?" },
+      { tr: "İyiyim, teşekkürler", phon: "iyiyim, teshekkurler", uz: "Yaxshiman, rahmat" },
+      { tr: "Memnun oldum", phon: "memnun oldum", uz: "Tanishganimdan xursandman" },
+      { tr: "Hoşça kal", phon: "hoshcha kal", uz: "Xayr (ketayotganda)" },
+      { tr: "Görüşürüz", phon: "göryushuruz", uz: "Ko'rishguncha" }
+    ]
+  },
+  {
+    tr: "Sayılar", uz: "Raqamlar",
+    items: [
+      { tr: "Sıfır", phon: "sifir", uz: "Nol" },
+      { tr: "Bir", phon: "bir", uz: "Bir" },
+      { tr: "İki", phon: "iki", uz: "Ikki" },
+      { tr: "Üç", phon: "üch", uz: "Uch" },
+      { tr: "Dört", phon: "dört", uz: "To'rt" },
+      { tr: "Beş", phon: "besh", uz: "Besh" },
+      { tr: "Altı", phon: "alti", uz: "Olti" },
+      { tr: "Yedi", phon: "yedi", uz: "Yetti" },
+      { tr: "Sekiz", phon: "sekiz", uz: "Sakkiz" },
+      { tr: "Dokuz", phon: "dokuz", uz: "To'qqiz" },
+      { tr: "On", phon: "on", uz: "O'n" }
+    ]
+  },
+  {
+    tr: "Günler", uz: "Hafta kunlari",
+    items: [
+      { tr: "Pazartesi", phon: "pazartesi", uz: "Dushanba" },
+      { tr: "Salı", phon: "sali", uz: "Seshanba" },
+      { tr: "Çarşamba", phon: "charshamba", uz: "Chorshanba" },
+      { tr: "Perşembe", phon: "pershembe", uz: "Payshanba" },
+      { tr: "Cuma", phon: "juma", uz: "Juma" },
+      { tr: "Cumartesi", phon: "jumartesi", uz: "Shanba" },
+      { tr: "Pazar", phon: "pazar", uz: "Yakshanba" }
+    ]
+  },
+  {
+    tr: "Yiyecekler", uz: "Taomlar",
+    items: [
+      { tr: "Ekmek", phon: "ekmek", uz: "Non" },
+      { tr: "Su", phon: "su", uz: "Suv" },
+      { tr: "Çay", phon: "chay", uz: "Choy" },
+      { tr: "Kahve", phon: "kaxve", uz: "Kofe" },
+      { tr: "Et", phon: "et", uz: "Go'sht" },
+      { tr: "Elma", phon: "elma", uz: "Olma" },
+      { tr: "Peynir", phon: "peynir", uz: "Pishloq" },
+      { tr: "Tatlı", phon: "tatli", uz: "Shirinlik" },
+      { tr: "Yemek", phon: "yemek", uz: "Ovqat" }
+    ]
+  },
+  {
+    tr: "Sık Kullanılanlar", uz: "Tez-tez ishlatiladiganlar",
+    items: [
+      { tr: "Evet", phon: "evet", uz: "Ha" },
+      { tr: "Hayır", phon: "xayir", uz: "Yo'q" },
+      { tr: "Lütfen", phon: "lütfen", uz: "Iltimos" },
+      { tr: "Teşekkür ederim", phon: "teshekkur ederim", uz: "Rahmat" },
+      { tr: "Özür dilerim", phon: "özür dilerim", uz: "Kechirasiz" },
+      { tr: "Anlamıyorum", phon: "anlamiyorum", uz: "Tushunmayapman" },
+      { tr: "Biliyorum", phon: "biliyorum", uz: "Bilaman" },
+      { tr: "Bilmiyorum", phon: "bilmiyorum", uz: "Bilmayman" },
+      { tr: "Yardım eder misin?", phon: "yardim eder misin", uz: "Yordam berasizmi?" },
+      { tr: "Çok güzel!", phon: "chok gyuzel", uz: "Juda chiroyli!" }
+    ]
+  }
+];
+
+const PRACTICE = [
+  { tr: "Merhaba! Benim adım Aziz.", uz: "Salom! Mening ismim Aziz." },
+  { tr: "Nasılsın?", uz: "Qandaysan?" },
+  { tr: "İyiyim, teşekkür ederim.", uz: "Yaxshiman, rahmat." },
+  { tr: "Türkçe öğreniyorum.", uz: "Turk tilini o'rganyapman." },
+  { tr: "Ben Özbekistanlıyım.", uz: "Men o'zbekistonlikman." },
+  { tr: "Bugün hava çok güzel.", uz: "Bugun havo juda yaxshi." },
+  { tr: "Bir bardak su istiyorum.", uz: "Bir stakan suv istayman." },
+  { tr: "Bu ne kadar?", uz: "Bu qancha turadi?" },
+  { tr: "Anlamadım, tekrar eder misin?", uz: "Tushunmadim, yana takrorlay olasizmi?" },
+  { tr: "Yarın görüşürüz!", uz: "Ertaga ko'rishguncha!" }
+];
+
+/* BOT bilim bazasi: har bir qoida kalit so'zlar va javoblar (tr+uz) */
+const BOT = [
+  { kw: ["merhaba","selam","günaydın","iyi akşamlar","iyi geceler","alo","hello"],
+    ans: [
+      { tr: "Merhaba! Benim adım Suxrobbek. Türkçe öğrenmene yardım edeceğim. Nasılsın?", uz: "Salom! Mening ismim Suxrobbek. Turk tilini o'rganishingga yordam beraman. Qandaysan?" },
+      { tr: "Selam! Hoş geldin! Bugün türkçe çalışmaya hazır mısın?", uz: "Salom! Xush kelibsiz! Bugun turk tili o'rganishga tayyormisan?" }
+    ]},
+  { kw: ["nasılsın","nasilsin","iyi misin","nasılsınız"],
+    ans: [
+      { tr: "Ben çok iyiyim, teşekkürler! Peki sen nasılsın?", uz: "Men juda yaxshiman, rahmat! Xo'sh, o'zing qandaysan?" },
+      { tr: "Çok iyiyim, umarım sen de iyisindir!", uz: "Juda yaxshiman, umid qilamanki sen ham yaxshisan!" }
+    ]},
+  { kw: ["adın ne","ismin ne","adın","ismin","kimsin","sensin"],
+    ans: [
+      { tr: "Benim adım Suxrobbek. Benim görevim sana türkçe öğretmek. Senin adın ne?", uz: "Mening ismim Suxrobbek. Mening vazifam senga turk tilini o'rgatish. Sening isming nima?" },
+      { tr: "Ben Suxrobbek. Türkçe öğretmenin. Sen kimsin?", uz: "Men Suxrobbek. Turk tili o'qituvchingman. Sen kimsan?" }
+    ]},
+  { kw: ["adım","ismim","benim ad"],
+    ans: [
+      { tr: "Memnun oldum! Türkçe öğrenmen çok güzel bir hedef.", uz: "Tanishganimdan xursandman! Turk tilini o'rganishing juda yaxshi maqsad." },
+      { tr: "Güzel bir isim! Türkçede 'Adın ne?' diye sorulur.", uz: "Chiroyli ism! Turkchada 'Adın ne?' deb so'raladi." }
+    ]},
+  { kw: ["teşekkür","tesekkur","sağol","sagol"],
+    ans: [
+      { tr: "Rica ederim! Başka bir sorun var mı?", uz: "Marhamat! Yana biron savoling bormi?" },
+      { tr: "Rica ederim! Yardımcı olmaktan mutluluk duyarım.", uz: "Marhamat! Yordam berishdan xursandman." }
+    ]},
+  { kw: ["evet","tamam","okey","olur","doğru","dogru"],
+    ans: [
+      { tr: "Süper! Öğrenmeye devam edelim. 'Bir' türkçede 'bir' demek.", uz: "Ajoyib! O'rganishda davom etamiz. 'Bir' turkchada 'bir' degani." },
+      { tr: "Harika! Sen hızlı öğreniyorsun!", uz: "Zo'r! Sen tez o'rganyapsan!" }
+    ]},
+  { kw: ["hayır","yok","hayir"],
+    ans: [
+      { tr: "Sorun değil! Pratik yaparak öğrenirsin. 'Hayır' türkçede 'hayır' demek.", uz: "Muammo emas! Amaliyot qilib o'rganasan. 'Hayır' turkchada 'yo'q' degani." },
+      { tr: "Peki, anladım. Başka ne öğrenmek istersin?", uz: "Mayli, tushundim. Yana nimani o'rganmoqchisan?" }
+    ]},
+  { kw: ["görüşürüz","hoşça kal","gule güle","bay","eyvallah"],
+    ans: [
+      { tr: "Görüşürüz! Hoşça kal! Yarın tekrar konuşalım.", uz: "Ko'rishguncha! Xayr! Ertaga yana suhbatlashamiz." },
+      { tr: "Güle güle! Öğrenmeye devam et!", uz: "Xayr! O'rganishda davom et!" }
+    ]},
+  { kw: ["hava","bugün","bugun","güzel","yagmur","soğuk","sıcak","soguk","sıcak"],
+    ans: [
+      { tr: "Bugün hava çok güzel olabilir! 'Güneşli' güneşli demek.", uz: "Bugun havo juda yaxshi bo'lishi mumkin! 'Güneşli' — quyoshli degani." },
+      { tr: "Havalar değişiyor. 'Yağmur' yağmur demek, 'kar' qor demek.", uz: "Ob-havo o'zgaryapti. 'Yağmur' — yomg'ir, 'kar' — qor degani." }
+    ]},
+  { kw: ["yemek","yedim","aç","ac","tok","yemeyi","çay","kahve","ekmek","su"],
+    ans: [
+      { tr: "Türk yemekleri çok lezzetli! 'Lezzetli' mazali demek. En sevdiğin yemek ne?", uz: "Turk taomlari juda mazali! 'Lezzetli' — mazali degani. Eng yaxshi ko'rgan taoming nima?" },
+      { tr: "Birlikte yemek isimleri öğrenelim: 'Ekmek' non, 'Su' suv, 'Çay' choy.", uz: "Birga taom nomlarini o'rganamiz: 'Ekmek' — non, 'Su' — suv, 'Çay' — choy." }
+    ]},
+  { kw: ["kaç yaşında","yasında","yaşın","yasın","yaş"],
+    ans: [
+      { tr: "Türkçede 'kaç yaşındasın?' diye sorulur. 'Ben yirmi yaşındayım.' demek.", uz: "Turkchada 'kaç yaşındasın?' deb so'raladi. 'Ben yirmi yaşındayım.' — men yigirma yoshdaman degani." }
+    ]},
+  { kw: ["nereli","nerelisin","hangi ülke","hangi ülkeden","ülke","ülkeden","özbekistanlıyım"],
+    ans: [
+      { tr: "Ben Özbekistan'ı çok severim! 'Ben Özbekistanlıyım.' demeyi biliyor musun?", uz: "Men O'zbekistonni juda yaxshi ko'raman! 'Ben Özbekistanlıyım.' deyishni bilasanmi?" },
+      { tr: "'Nerelisin?' — qayerliksan? degani. Özbekçe de çok benzer!", uz: "'Nerelisin?' — qayerliksan? degani. O'zbekchaga juda o'xshaydi!" }
+    ]},
+  { kw: ["öğren","ogren","öğrenmek","türkçe","turkçe","turkce","dil","language"],
+    ans: [
+      { tr: "Türkçe ve Özbekçe çok benzer diller! 'Ben türkçe öğreniyorum.' demeyi öğren.", uz: "Turk va o'zbek tillari juda o'xshash! 'Ben türkçe öğreniyorum.' deyishni o'rgan." },
+      { tr: "Harika hedef! Kelime öğrenmekle başla: 'Selamlaşma' bölümüne bak.", uz: "Ajoyib maqsad! So'z o'rganishdan boshlang: 'Salomlashish' bo'limiga qarang." }
+    ]},
+  { kw: ["seviyorum","sevgi","aşk","ask","seviyorum seni"],
+    ans: [
+      { tr: "'Seviyorum' sevaman demek. 'Seni seviyorum.' güzel bir cümle.", uz: "'Seviyorum' — sevaman degani. 'Seni seviyorum.' — seni sevaman, chiroyli gap." },
+      { tr: "Aşk sözcüğü iki dilde de benzer: 'aşk' — ishq/muhabbat.", uz: "'Aşk' so'zi ikki tilda ham o'xshash: 'aşk' — ishq/muhabbat." }
+    ]},
+  { kw: ["aile","anne","baba","kardeş","kardes","abi","abla"],
+    ans: [
+      { tr: "Aile kelimeleri öğrenelim: 'Anne' ona, 'Baba' ota, 'Kardeş' birodar.", uz: "Oila so'zlarini o'rganamiz: 'Anne' — ona, 'Baba' — ota, 'Kardeş' — birodar." },
+      { tr: "'Annem' benim annem, 'Babam' benim babam demek.", uz: "'Annem' — mening onam, 'Babam' — mening otam degani." }
+    ]},
+  { kw: ["anlamadım","anlamıyorum","anlamiyorum","bilmiyorum","bilmiyorum"],
+    ans: [
+      { tr: "Sorun değil! Türkçe zor olabilir ama pratikle kolaylaşır. 'Anlamadım' anlamadım demek.", uz: "Muammo emas! Turk tili qiyin bo'lishi mumkin, lekin amaliyot bilan osonlashadi. 'Anlamadım' — tushunmadim degani." },
+      { tr: "Yavaş yavaş tekrar edelim. Başka bir sorun?", uz: "Sekin sekin yana takrorlaymiz. Yana savoling bormi?" }
+    ]},
+  { kw: ["mutlu","üzgün","uzgun","kızgın","kizgin","yorgun","ne yapıyorsun","neyapıyorsun","yapiyorsun"],
+    ans: [
+      { tr: "'Mutluyum' xursandman, 'üzgünüm' xafaman demek. Şu an nasıl hissediyorsun?", uz: "'Mutluyum' — xursandman, 'üzgünüm' — xafaman degani. Hozir o'zingni qanday his qilyapsan?" },
+      { tr: "Duyguları öğrenelim: 'mutlu' baxtli, 'üzgün' xafa, 'kızgın' jahli chiqqan.", uz: "His-tuyg'ularni o'rganamiz: 'mutlu' — baxtli, 'üzgün' — xafa, 'kızgın' — jahli chiqqan." }
+    ]},
+  { kw: ["yardım","yardim","help","lütfen","lutfen"],
+    ans: [
+      { tr: "Elbette yardım ederim! 'Yardım eder misin?' diye sormayı öğren.", uz: "Albatta yordam beraman! 'Yardım eder misin?' — yordam berasizmi? deyishni o'rgan." },
+      { tr: "'Lütfen' — iltimos degani. Ne hakkında yardım istersin?", uz: "'Lütfen' — iltimos degani. Nima haqida yordam kerak?" }
+    ]}
+];
+
+const FALLBACK = [
+  { tr: "Anlamadım ama güzel konuşuyorsun! 'Dersler' bölümüne bakalım mı?", uz: "Tushunmadim, lekin chiroyli gapiryapsan! 'Darslar' bo'limini ko'ramizmi?" },
+  { tr: "İlginç bir cevap! Türkçe pratik yapmaya devam edelim.", uz: "Qiziqarli javob! Turk tilida amaliyot qilishda davom etamiz." },
+  { tr: "Bunu anlamadım. 'Merhaba' demeyi deneyebilir misin?", uz: "Buni tushunmadim. 'Merhaba' deyishni sinab ko'rasanmi?" },
+  { tr: "Peki! Bana başka bir şey söyleyebilirsin.", uz: "Mayli! Menga yana boshqa narsa aytishing mumkin." }
+];
+
+const MINI_TIPS = [
+  "Maslahat: 'Merhaba' — salom, 'Görüşürüz' — ko'rishguncha.",
+  "Maslahat: Turkchada 'Ben' — men, 'Sen' — sen degani.",
+  "Maslahat: 'Teşekkür ederim' — rahmat, 'Özür dilerim' — kechirasiz.",
+  "Maslahat: Turkchada 'Nasılsın?' — qandaysan? deb so'raladi.",
+  "Maslahat: 'Evet' — ha, 'Hayır' — yo'q degani.",
+  "Maslahat: 'Lütfen' — iltimos, 'Rica ederim' — marhamat degani."
+];
+
+/* TÖMER / Turk tili sertifikat imtihonida ko'p tushadigan mavzular */
+const EXAM_TOPICS = [
+  {
+    tr: "Merhaba! Hoş geldiniz. Sınavımıza başlayalım. Kendinizi tanıtır mısınız?",
+    uz: "Salom! Xush kelibsiz. Imtihonimizni boshlaymiz. O'zingizni tanishtira olasizmi?",
+    sample: { tr: "Merhaba, benim adım Aziz. Ben Özbekistanlıyım. Yirmi yaşındayım ve öğrenciyim.", uz: "Salom, mening ismim Aziz. Men o'zbekistonlikman. Yigirma yoshdaman va talabaman." },
+    tip: "Maslahat: 'Benim adım...' — ismim..., 'Ben...ım' — men...man (masalan: Ben öğrenciyim — men talabaman)."
+  },
+  {
+    tr: "Ailenizden bahseder misiniz?",
+    uz: "Oilangiz haqida gapirib bera olasizmi?",
+    sample: { tr: "Benim ailem beş kişi. Annem, babam, iki kardeşim ve ben. Babam öğretmen.", uz: "Mening oilam besh kishi. Onam, otam, ikkita ukam va men. Otam o'qituvchi." },
+    tip: "Maslahat: 'Anne' — ona, 'Baba' — ota, 'Kardeş' — birodar, 'Öğretmen' — o'qituvchi."
+  },
+  {
+    tr: "Nerede yaşıyorsunuz? Evinizi anlatır mısınız?",
+    uz: "Qayerda yashaysiz? Uyingizni ta'riflab bera olasizmi?",
+    sample: { tr: "Ben Taşkent'te yaşıyorum. Şehir merkezinde küçük bir dairede oturuyorum.", uz: "Men Toshkentda yashayman. Shahar markazida kichik bir kvartirada turaman." },
+    tip: "Maslahat: 'Ev' — uy, 'Daire' — kvartira, 'Şehir merkezi' — shahar markazi, 'Büyük/küçük' — katta/kichik."
+  },
+  {
+    tr: "Ne iş yapıyorsunuz? Mesleğiniz ne?",
+    uz: "Nima ish qilasiz? Kasbingiz nima?",
+    sample: { tr: "Ben öğrenciyim. Aynı zamanda Türkçe öğreniyorum ve İngilizce biliyorum.", uz: "Men talabaman. Shu bilan birga turk tilini o'rganyapman va ingliz tilini bilaman." },
+    tip: "Maslahat: 'Meslek' — kasb, 'Ne iş yapıyorsunuz?' — nima ish qilasiz? degani."
+  },
+  {
+    tr: "Hafta sonu genellikle ne yapıyorsunuz?",
+    uz: "Dam olish kunlari odatda nima qilasiz?",
+    sample: { tr: "Hafta sonu genellikle dinleniyorum, arkadaşlarımla buluşuyorum ve Türkçe çalışıyorum.", uz: "Dam olish kunlari odatda dam olaman, do'stlarim bilan uchrashaman va turk tilini o'rganaman." },
+    tip: "Maslahat: 'Genellikle' — odatda, 'Arkadaşlar' — do'stlar, 'Dinlenmek' — dam olish."
+  },
+  {
+    tr: "Hobileriniz nelerdir? Boş zamanınızı nasıl geçirirsiniz?",
+    uz: "Hobilaringiz nimalardan iborat? Bo'sh vaqtingizni qanday o'tkazasiz?",
+    sample: { tr: "Müzik dinlemeyi ve kitap okumayı çok seviyorum. Ayrıca spor yapıyorum.", uz: "Musiqa tinglashni va kitob o'qishni juda yaxshi ko'raman. Bundan tashqari sport bilan shug'ullanaman." },
+    tip: "Maslahat: 'Seviyorum' — yaxshi ko'raman, 'Kitap okumak' — kitob o'qish, 'Spor yapmak' — sport bilan shug'ullanish."
+  },
+  {
+    tr: "En sevdiğiniz yemek nedir? Türk yemeklerini seviyor musunuz?",
+    uz: "Eng yaxshi ko'rgan taomingiz nima? Turk taomlarini yaxshi ko'rasizmi?",
+    sample: { tr: "En sevdiğim yemek pilav. Türk yemeklerini de çok seviyorum, özellikle kebap.", uz: "Eng yaxshi ko'rgan taomim osh. Turk taomlarini ham juda yaxshi ko'raman, ayniqsa kabobni." },
+    tip: "Maslahat: 'Pilav' — osh/palov, 'Lezzetli' — mazali, 'Özellikle' — ayniqsa."
+  },
+  {
+    tr: "Alışverişi sever misiniz? Genellikle ne alırsınız?",
+    uz: "Xarid qilishni yaxshi ko'rasizmi? Odatda nima xarid qilasiz?",
+    sample: { tr: "Evet, severim. Genellikle giysi ve yiyecek alırım. Fiyatları karşılaştırırım.", uz: "Ha, yaxshi ko'raman. Odatda kiyim va oziq-ovqat xarid qilaman. Narxlarni solishtiraman." },
+    tip: "Maslahat: 'Fiyat' — narx, 'Ucuz' — arzon, 'Pahalı' — qimmat, 'Alışveriş yapmak' — xarid qilish."
+  },
+  {
+    tr: "Yaşadığınız şehri anlatır mısınız?",
+    uz: "Yashayotgan shahringizni ta'riflab bera olasizmi?",
+    sample: { tr: "Benim şehrim çok güzel ve büyük. Birçok park, müze ve cami var.", uz: "Mening shahrim juda chiroyli va katta. Ko'p parklar, muzeylar va masjidlar bor." },
+    tip: "Maslahat: 'Park' — park, 'Müze' — muzey, 'Güzel' — chiroyli, 'Birçok' — ko'p."
+  },
+  {
+    tr: "Hangi mevsimi seversiniz? Neden?",
+    uz: "Qaysi faslni yaxshi ko'rasiz? Nega?",
+    sample: { tr: "Ben ilkbaharı seviyorum çünkü hava sıcak ve çiçekler açar.", uz: "Men bahorni yaxshi ko'raman, chunki havo issiq va gullar ochiladi." },
+    tip: "Maslahat: 'İlkbahar' — bahor, 'Yaz' — yoz, 'Sonbahar' — kuz, 'Kış' — qish, 'Çünkü' — chunki."
+  },
+  {
+    tr: "Hasta olduğunuzda ne yaparsınız?",
+    uz: "Kasal bo'lganingizda nima qilasiz?",
+    sample: { tr: "Doktora giderim, ilaç alırım ve dinlenirim. Çok su içerim.", uz: "Shifokorga boraman, dori olaman va dam olaman. Ko'p suv ichaman." },
+    tip: "Maslahat: 'Doktor' — shifokor, 'İlaç' — dori, 'Hasta' — kasal, 'Dinlenmek' — dam olish."
+  },
+  {
+    tr: "Tatile nereye gitmek istiyorsunuz?",
+    uz: "Ta'tilga qayerga bormoqchisiz?",
+    sample: { tr: "Gelecek yaz İstanbul'a gitmek istiyorum. Orası çok güzelmiş.", uz: "Kelasi yoz Istanbulga bormoqchiman. U yer juda chiroyli ekan." },
+    tip: "Maslahat: 'Tatil' — ta'til, 'Gitmek istiyorum' — bormoqchiman, 'Gelecek yaz' — kelasi yoz."
+  },
+  {
+    tr: "Gelecekte ne yapmak istiyorsunuz?",
+    uz: "Kelajakda nima qilmoqchisiz?",
+    sample: { tr: "Gelecekte iyi bir doktor olmak istiyorum ve Türkçeyi çok iyi konuşmak istiyorum.", uz: "Kelajakda yaxshi shifokor bo'lmoqchiman va turk tilini juda yaxshi bilmoqchiman." },
+    tip: "Maslahat: 'Gelecekte' — kelajakda, 'İstiyorum' — xohlayman, 'Konuşmak' — gapirish."
+  }
+];
+
+const EXAM_PRAISE = [
+  { tr: "Çok güzel! Harika konuşuyorsunuz.", uz: "Juda yaxshi! Zo'r gapiryapsiz." },
+  { tr: "Güzel bir cevap, teşekkür ederim.", uz: "Chiroyli javob, rahmat." },
+  { tr: "Çok iyi! Örnek cevabı da dinleyelim.", uz: "Juda yaxshi! Namunaviy javobni ham eshitamiz." },
+  { tr: "Harika! Devam edelim.", uz: "Ajoyib! Davom etamiz." },
+  { tr: "Çok güzel bir cevap! Türkçeniz gelişiyor.", uz: "Juda chiroyli javob! Turkchangiz rivojlanyapti." }
+];
+
+const EXAM_END = [
+  { tr: "İmtihan burada bitti. Çok iyi bir iş çıkardınız! Türkçeniz gerçekten gelişiyor.", uz: "Imtihon shu yerda tugadi. Juda zo'r ish qildingiz! Turkchangiz haqiqatan rivojlanmoqda." },
+  { tr: "Sınav sona erdi. Bu sorular TÖMER ve Türkçe yeterlilik sınavlarında çok çıkıyor. Her gün pratik yapın!", uz: "Imtihon yakunlandi. Bu savollar TÖMER va turk tili sertifikat imtihonlarida ko'p tushadi. Har kuni amaliyot qiling!" }
+];
+
+/* ============================================================
+   YORDAMCHI FUNKSIYALAR
+============================================================ */
+function $(id) { return document.getElementById(id); }
+function normalize(s) {
+  return (s || "").toLowerCase()
+    .replace(/[.,!?;:"'”„-]/g, " ")
+    .replace(/[’‘ʼ]/g, "'")
+    .replace(/ö/g, "o").replace(/ü/g, "u").replace(/ç/g, "c")
+    .replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ı/g, "i")
+    .replace(/Ö/g, "o").replace(/Ü/g, "u").replace(/Ç/g, "c")
+    .replace(/Ş/g, "s").replace(/Ğ/g, "g").replace(/İ/g, "i")
+    .split(/\s+/).filter(Boolean).join(" ");
+}
+function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+/* Eng sifatli ovozni tanlash: birinchi bo'lib Neural/Tolga/Google ovozlari */
+function bestVoice(langPrefix) {
+  const voices = window.speechSynthesis.getVoices();
+  const list = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+  if (!list.length) return null;
+  return list.find(v => /Tolga|Neural|Natural|Microsoft.*Türk|Google Türkçe/i.test(v.name)) || list[0];
+}
+
+function sysSpeak(text, lang, rate) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate || 0.9;
+    u.pitch = 1;
+    const v = bestVoice(lang.slice(0, 2));
+    if (v) u.voice = v;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* O'zbekcha Lotin -> Kirill transkripsiyasi (rus ovozi bilan aniq talaffuz uchun).
+   o'=ў, g'=ғ, sh=ш, ch=ч, e=э, q=қ, h=х, ya=я, yu=ю kabi o'giriladi.
+   Ruscha Pavel/irina ovozlari bu kirill matnni o'zbekcha talaffuzga yaqin o'qiydi. */
+function uz2cyr(s) {
+  if (!s) return s;
+  const map = {
+    "sh": "ш", "ch": "ч", "o'": "ў", "g'": "ғ", "yo": "ё", "yu": "ю",
+    "ya": "я", "ts": "ц", "a": "а", "b": "б", "v": "в", "g": "г", "d": "д",
+    "e": "э", "zh": "ж", "z": "з", "i": "и", "y": "й", "k": "к", "l": "л",
+    "m": "м", "n": "н", "o": "о", "p": "п", "r": "р", "s": "с", "t": "т",
+    "u": "у", "f": "ф", "x": "х", "h": "х", "c": "с", "q": "қ", "j": "ж",
+    "ng": "нг", "ь": "ъ"
+  };
+  let out = "";
+  const L = s.toLowerCase();
+  for (let i = 0; i < s.length; i++) {
+    const two = L[i] + (i + 1 < L.length ? L[i + 1] : "");
+    if (map[two]) { out += map[two]; i++; continue; }
+    const ch = L[i];
+    out += map[ch] || ch;
+  }
+  return out;
+}
+
+/* O'zbekcha matnni eng sifatli ovoz bilan o'qiydi: ruscha (erkak) ovozga kirill orqali */
+function uzSpeak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const cyr = uz2cyr(text);
+  const all = window.speechSynthesis.getVoices();
+  const ru = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('ru'));
+  const male = ru.find(v => /Pavel|Maxim|Dmitry|Nikolai|iSpeech/i.test(v.name)) || ru.find(v => /Male|man/i.test(v.name)) || ru[0];
+  try {
+    const u = new SpeechSynthesisUtterance(cyr);
+    u.lang = 'ru-RU';
+    u.rate = 0.85;
+    u.pitch = 0.9;
+    if (male) u.voice = male;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* Google TTS — tabiiy turkcha ovoz (internet kerak). Muvaffaqiyatsiz bo'lsa onFail chaqiriladi */
+let currentGtts = [];
+function stopGtts() {
+  currentGtts.forEach(a => { try { a.pause(); a.removeAttribute('src'); } catch (e) {} });
+  currentGtts = [];
+}
+function gTTSSpeak(text, tl, onFail) {
+  stopGtts();
+  if (tl !== 'tr') { if (onFail) onFail(); return; }
+  const chunks = [];
+  for (let i = 0; i < text.length; i += 160) chunks.push(text.slice(i, i + 160));
+  if (!chunks.length) return;
+  let idx = 0, done = false;
+  function fail() {
+    if (done) return;
+    done = true;
+    stopGtts();
+    if (onFail) onFail();
+  }
+  function playNext() {
+    if (done) return;
+    if (idx >= chunks.length) { currentGtts = []; return; }
+    const audio = new Audio();
+    currentGtts.push(audio);
+    audio.src = 'https://translate.google.com/translate_tts?ie=UTF-8&q=' + encodeURIComponent(chunks[idx++]) + '&tl=' + tl + '&client=tw-ob';
+    audio.addEventListener('ended', playNext);
+    audio.addEventListener('error', fail);
+    audio.play().catch(fail);
+  }
+  playNext();
+}
+
+function speakText(text) {
+  gTTSSpeak(text, 'tr', () => sysSpeak(text, 'tr-TR', 0.9));
+}
+
+/* Suhbatdosh (bot) tili: 'tr' yoki 'uz' */
+let botLang = 'tr';
+function chatRecLang() { return botLang === 'uz' ? 'uz-UZ' : 'tr-TR'; }
+
+/* Bot ovozini o'qiydi: turkcha — Google TTS, o'zbekcha — kirill transkripsiya (rus erkak ovoz) */
+function botSpeak(tr, uz) {
+  if (!('speechSynthesis' in window)) return;
+  const text = botLang === 'uz' ? (uz || tr) : tr;
+  if (botLang === 'uz') { uzSpeak(text); return; }
+  gTTSSpeak(text, 'tr', () => uzSpeak(tr));
+}
+
+/* O'zbekcha so'zlarni turkcha ekvivalentiga o'giradi (bot tushunishi uchun) */
+const UZ2TR = {
+  "salom": "merhaba", "assalomu": "merhaba", "assalom": "merhaba", "alik": "merhaba",
+  "xush": "hoş", "kelibsiz": "geldiniz", "keldingiz": "geldiniz",
+  "qandaysan": "nasılsın", "qandaysiz": "nasılsınız", "qalaysan": "nasılsın", "qalay": "nasılsın",
+  "yaxshiman": "iyiyim", "yaxshimisan": "iyimisin",
+  "rahmat": "teşekkür", "rahmatlar": "teşekkürler", "tashakkur": "teşekkür", "tashakkor": "teşekkür",
+  "ha": "evet", "xo'p": "tamam", "mayli": "tamam", "yaxshi": "iyi",
+  "yo'q": "hayır", "yoq": "hayır", "bormi": "var mı",
+  "xayr": "görüşürüz", "ko'rishguncha": "görüşürüz", "korishguncha": "görüşürüz",
+  "isming": "adın", "ismingiz": "adınız", "nomi": "adı", "ism": "ad",
+  "sening": "senin", "mening": "benim", "kim": "kim", "nima": "ne",
+  "qayerdan": "nereli", "qayerdanliksan": "nerelisin", "o'zbekistonlikman": "özbekistanlıyım",
+  "bilmayman": "bilmiyorum", "bilaman": "biliyorum", "bilasizmi": "biliyor musunuz",
+  "tushunmadim": "anlamadım", "tushunmayapman": "anlamıyorum",
+  "yordam": "yardım", "yordam bering": "yardım edin", "iltimos": "lütfen",
+  "sevaman": "seviyorum", "sevimli": "sevdiğim", "yoqaman": "sevmiyorum",
+  "oila": "aile", "onam": "annem", "otam": "babam", "ukam": "kardeşim", "akam": "abim", "singlim": "kız kardeşim",
+  "havo": "hava", "bugun": "bugün", "chiroyli": "güzel", "yomg'ir": "yağmur", "sovuq": "soğuk", "issiq": "sıcak",
+  "ovqat": "yemek", "taom": "yemek", "yedim": "yedim", "ochman": "açım",
+  "choy": "çay", "kofe": "kahve", "non": "ekmek", "suv": "su",
+  "yoshdaman": "yaşındayım", "yoshsan": "yaşındasın", "yoshi": "yaşı", "nechada": "kaçta",
+  "o'rganyapman": "öğreniyorum", "organyapman": "öğreniyorum", "o'rganaman": "öğreniyorum", "organaman": "öğreniyorum",
+  "turk tilini": "türkçe", "turkcha": "türkçe", "tilini": "dilini", "til": "dil",
+  "haqida": "hakkında", "gapir": "bahset", "gapirib": "bahsederek", "ayt": "söyle",
+  "qanday": "nasıl", "chunki": "çünkü", "lekin": "ama",
+  "hobbi": "hobi", "hobilar": "hobiler", "bo'sh": "boş", "vaqt": "zaman", "kutam": "bekliyorum",
+  "yozda": "yazın", "qishda": "kışın", "bahorda": "ilkbaharda", "kuzda": "sonbaharda",
+  "ta'til": "tatil", "tatilga": "tatile", "bormoqchiman": "gitmek istiyorum",
+  "kelajakda": "gelecekte", "xohlayman": "istiyorum", "bo'lmoqchiman": "olmak istiyorum",
+  "doktor": "doktor", "shifokor": "doktor", "dori": "ilaç", "kasal": "hasta",
+  "yordam": "yardım", "shahar": "şehir", "uy": "ev", "kvartirada": "dairede", "park": "park", "muzey": "müze"
+};
+
+function uzToTr(s) {
+  let r = ' ' + (s || '').toLowerCase() + ' ';
+  const keys = Object.keys(UZ2TR).sort((a, b) => b.length - a.length);
+  for (const k of keys) {
+    r = r.split(' ' + k + ' ').join(' ' + UZ2TR[k] + ' ');
+  }
+  return r.trim();
+}
+
+/* Levenshtein orqali o'xshashlik */
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    }
+  }
+  return dp[m][n];
+}
+
+/* Fonetik jihatdan chalkash turkcha harf-sinflar (SR tanib olishda tez-tez bo'ladigan xatolar) */
+const PHONE = {
+  '0':'o','1':'i','2':'u','3':'e','4':'a','5':'u','6':'o','7':'t','8':'a','9':'a',
+  'c':'j','j':'c','v':'w','w':'v','b':'p','p':'b','d':'t','t':'d','g':'k','k':'g',
+  'q':'k','x':'ks','h':'h'
+};
+
+function normPhone(s) {
+  return normalize(s).split('').map(ch => PHONE[ch] || ch).join('');
+}
+
+function similarity(a, b) {
+  if (!a && !b) return 1;
+  const max = Math.max(a.length, b.length);
+  if (max === 0) return 1;
+  const raw = 1 - levenshtein(a, b) / max;
+  const ph = 1 - levenshtein(normPhone(a), normPhone(b)) / Math.max(normPhone(a).length, normPhone(b).length);
+  return Math.max(raw, ph * 0.92);
+}
+
+/* ============================================================
+   TAB YO'NALTIRISH
+============================================================ */
+const tabs = document.querySelectorAll('nav button');
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  tabs.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  $(btn.dataset.tab).classList.add('active');
+}));
+
+/* ============================================================
+   SUHBAT (CHAT + OVOZLI KIRISH)
+============================================================ */
+function addMsg(speaker, tr, uz, replay) {
+  const box = $('chatBox');
+  const div = document.createElement('div');
+  div.className = 'msg ' + speaker;
+  div.innerHTML =
+    '<div class="tr"></div>' +
+    '<div class="uz"></div>' +
+    '<div class="meta">eshitish</div>';
+  div.querySelector('.tr').textContent = tr;
+  div.querySelector('.uz').textContent = uz;
+  if (replay) div.querySelector('.meta').onclick = () => botSpeak(tr, uz);
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function botReply(input) {
+  const t = normalize(input);
+  const tt = normalize(uzToTr(input));
+  let ctx = "";
+  if (/(senin adın|adın ne|ismin|isming)/.test(t + ' ' + tt)) {
+    ctx = " (Menga o'z ismingni ayt — masalan: 'Benim adım Aziz')";
+  }
+  for (const r of BOT) {
+    if (r.kw.some(k => t.includes(k) || tt.includes(k))) {
+      return { ...rand(r.ans), tip: ctx };
+    }
+  }
+  return { ...rand(FALLBACK), tip: "" };
+}
+
+function handleUserText(text) {
+  if (!text || !text.trim()) return;
+  if (examMode) { handleExamAnswer(text); return; }
+  const t = text.trim();
+  const tn = normalize(t);
+
+  /* Komandalar */
+  if (tn === 'test' || tn.startsWith('test ') || tn === 'sinav' || tn === 'imtihon' || tn.includes('haftalik test')) {
+    addMsg('user', t, null, false);
+    addMsg('bot', "Haftalık test başlatılıyor...", "Haftalik test boshlandi...", false);
+    switchTab('test');
+    return;
+  }
+  if (tn === "so'zlar" || tn === 'sozlar' || tn.includes('kunlik so') || tn.includes('bugungi so')) {
+    addMsg('user', t, null, false);
+    renderDaily();
+    switchTab('daily');
+    addMsg('bot', "Bugünün kelimeleri burada, Suxrobbek! Onları ezberleyin.", "Bugungi so'zlar shu yerda, Suxrobbek! Ularni yodlang.", true);
+    botSpeak("Bugünün kelimeleri burada, Suxrobbek! Onları ezberleyin.", "Bugungi so'zlar shu yerda, Suxrobbek! Ularni yodlang.");
+    return;
+  }
+  if (tn.includes('topshiriq') || tn === 'odev' || tn.includes('odev')) {
+    addMsg('user', t, null, false);
+    renderDaily();
+    switchTab('daily');
+    addMsg('bot', "İşte günün ödevi!", "Mana bugungi topshiriq!", true);
+    return;
+  }
+
+  addMsg('user', t, 'Türkçe: ' + uzToTr(t), false);
+  const reply = botReply(t);
+  setTimeout(() => {
+    addMsg('bot', reply.tr, reply.uz, true);
+    botSpeak(reply.tr, reply.uz);
+    if (reply.tip) {
+      setTimeout(() => {
+        addMsg('bot', reply.tip, null, false);
+      }, 900);
+    }
+    if (Math.random() < 0.3) {
+      setTimeout(() => {
+        const tip = rand(MINI_TIPS);
+        addMsg('bot', tip, null, false);
+      }, 1600);
+    }
+  }, 400);
+}
+
+/* Quick tugmalar */
+document.querySelectorAll('.quick-row button').forEach(btn => {
+  btn.addEventListener('click', () => handleUserText(btn.textContent));
+});
+
+/* ============================================================
+   IMTIHON REJIMI (TÖMER uslubida suhbat)
+============================================================ */
+let examMode = false, examIdx = -1;
+const quickRow = document.querySelector('.quick-row');
+
+function startExam() {
+  if (examMode) return;
+  examMode = true;
+  examIdx = 0;
+  quickRow.classList.add('hidden');
+  addMsg('bot', "İmtihan moduna hoş geldiniz! Ben sınav görevlisiyim. Size Türkçe Yeterlilik Sınavı (TÖMER) tarzı sorular soracağım. Lütfen sorulara sesli cevap verin.", "Imtihon rejimiga xush kelibsiz! Men imtihon qabul qiluvchiman. Sizga Turk tili sertifikat imtihoni (TÖMER) uslubida savollar beraman. Iltimos, savollarga ovoz orqali javob bering.", true);
+  botSpeak("İmtihan moduna hoş geldiniz!", "Imtihon rejimiga xush kelibsiz!");
+  setTimeout(() => askNextExamQ(), 1800);
+}
+
+function exitExam() {
+  if (!examMode) return;
+  examMode = false;
+  examIdx = -1;
+  quickRow.classList.remove('hidden');
+  addMsg('bot', "Serbest sohbet moduna döndük. İsterseniz tekrar 'İmtihan suhbati' moduna geçebilirsiniz.", "Erkin suhbat rejimiga qaytdik. Xohlasangiz yana 'Imtihon suhbati' rejimiga o'tishingiz mumkin.", true);
+}
+
+function askNextExamQ() {
+  if (!examMode) return;
+  if (examIdx >= EXAM_TOPICS.length) {
+    const end = rand(EXAM_END);
+    addMsg('bot', end.tr, end.uz, true);
+    botSpeak(end.tr, end.uz);
+    setTimeout(() => {
+      addMsg('bot', "Pratik yapmaya devam edin! Sınavda başarılar.", "Amaliyotni davom eting! Imtihonda omad tilayman.", true);
+    }, 1600);
+    examMode = false;
+    examIdx = -1;
+    quickRow.classList.remove('hidden');
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+    document.querySelector('.mode-btn[data-mode="free"]').classList.add('active');
+    return;
+  }
+  const q = EXAM_TOPICS[examIdx];
+  addMsg('bot', "Soru " + (examIdx + 1) + ": " + q.tr, "Savol " + (examIdx + 1) + ": " + q.uz, true);
+  botSpeak(q.tr, q.uz);
+}
+
+function handleExamAnswer(text) {
+  addMsg('user', text.trim(), null, false);
+  const q = EXAM_TOPICS[examIdx];
+  setTimeout(() => {
+    const p = rand(EXAM_PRAISE);
+    addMsg('bot', p.tr, p.uz, true);
+    botSpeak(p.tr, p.uz);
+  }, 500);
+  setTimeout(() => {
+    addMsg('bot', "Örnek cevap: " + q.sample.tr, "Namunaviy javob: " + q.sample.uz, true);
+    botSpeak(q.sample.tr, q.sample.uz);
+  }, 1700);
+  setTimeout(() => {
+    if (q.tip) addMsg('bot', q.tip, null, false);
+  }, 2900);
+  setTimeout(() => {
+    examIdx++;
+    askNextExamQ();
+  }, 4600);
+}
+
+document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => {
+  const mode = b.dataset.mode;
+  if (mode === 'exam' && !examMode) {
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    startExam();
+  } else if (mode === 'free' && examMode) {
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    exitExam();
+  }
+}));
+
+/* Speech Recognition — chat */
+let rec = null, pRec = null;
+function makeRecognizer(lang, onFinal, onInterim, onStatus) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const r = new SR();
+  r.lang = lang;
+  r.continuous = false;
+  r.interimResults = true;
+  r.maxAlternatives = 3;
+  r.onresult = (e) => {
+    let interim = '';
+    let final = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const res = e.results[i];
+      if (res.isFinal) final = res[0].transcript;
+      else interim += res[0].transcript;
+    }
+    if (interim) onInterim(interim);
+    if (final) onFinal(final);
+  };
+  r.onerror = (e) => {
+    let msg = "Xatolik yuz berdi.";
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') msg = "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida ruxsat bering.";
+    else if (e.error === 'no-speech') msg = "Ovoz eshitilmadi. Yana urinib ko'ring.";
+    else if (e.error === 'network') msg = "Internet muammosi — ovozni tanib olish onlayn ishlaydi.";
+    onStatus(msg, false);
+  };
+  r.onend = () => onStatus("Tinglash tugadi.", false);
+  return r;
+}
+
+const micBtn = $('micBtn'), micStatus = $('micStatus'), interim = $('interim');
+let chatListening = false;
+
+function chatMic() {
+  if (chatListening) { if (rec) rec.stop(); return; }
+  const lang = chatRecLang();
+  if (rec && rec.lang !== lang) { try { rec.stop(); } catch (e) {} rec = null; }
+  if (!rec) rec = makeRecognizer(lang,
+    (final) => { micStatus.textContent = "Tinglash tugadi."; micStatus.classList.remove('live'); handleUserText(final); },
+    (txt) => { interim.textContent = txt; interim.classList.add('live'); },
+    (msg, listening) => { micStatus.textContent = msg; micStatus.classList.remove('live'); chatListening = false; micBtn.classList.remove('listening'); micBtn.textContent = "Mikrofon"; }
+  );
+  if (!rec) { micStatus.textContent = "Bu brauzer ovozni tanib olishni qo'llab-quvvatlamaydi. Chrome/Edge'ni ishlating."; return; }
+  chatListening = true;
+  micBtn.classList.add('listening');
+  micBtn.textContent = "Tinglash";
+  micStatus.classList.add('live');
+  micStatus.textContent = "Eshityapman... gapiring";
+  interim.textContent = "";
+  try { rec.start(); } catch (e) { /* allaqachon ishlayapti */ }
+}
+micBtn.addEventListener('click', chatMic);
+
+/* Bot tilini almashtirish tugmalari */
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  const lang = b.dataset.lang;
+  if (lang === botLang) return;
+  botLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(x => x.classList.toggle('active', x.dataset.lang === lang));
+  window.speechSynthesis.cancel();
+  if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
+  chatListening = false;
+  micBtn.classList.remove('listening');
+  micBtn.textContent = "Mikrofon";
+  micStatus.classList.remove('live');
+  micStatus.textContent = "Mikrofon tugmasini bosing va " + (lang === 'uz' ? "o'zbekcha yoki turkcha" : "turkcha") + " gapiring";
+  const tr = lang === 'uz' ? "Şimdi Özbekçe konuşuyorum. Özbekçe veya Türkçe söyleyebilirsiniz." : "Şimdi Türkçe konuşuyorum.";
+  const uz = lang === 'uz' ? "Endi o'zbekcha gapiryapman. O'zbekcha yoki turkcha ayta olasiz." : "Endi turkcha gapiryapman.";
+  addMsg('bot', tr, uz, true);
+  botSpeak(tr, uz);
+}));
+
+/* ============================================================
+   TALAffUZ (PRONUNCIATION)
+============================================================ */
+const practiceList = $('practiceList');
+PRACTICE.forEach((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'p-item';
+  d.innerHTML = '<div><div class="tr"></div><div class="uz"></div></div><div class="listen-hint">o\'rganish</div>';
+  d.querySelector('.tr').textContent = p.tr;
+  d.querySelector('.uz').textContent = p.uz;
+  d.addEventListener('click', () => startPractice(i, d));
+  practiceList.appendChild(d);
+});
+
+let currentPractice = null;
+
+function startPractice(i, el) {
+  currentPractice = PRACTICE[i];
+  document.querySelectorAll('.p-item').forEach(x => x.classList.remove('selected'));
+  if (el) el.classList.add('selected');
+  $('practiceArea').classList.remove('hidden');
+  $('scoreBlock').classList.add('hidden');
+  $('pTargetTr').textContent = currentPractice.tr;
+  $('pTargetUz').textContent = currentPractice.uz;
+  $('pTargetTitle').textContent = "Talaffuz — ibora " + (i + 1);
+  $('pMicStatus').textContent = "Iborani ovoz chiqarib o'qing";
+  $('pInterim').textContent = "";
+  $('recognizedText').textContent = "—";
+  if (typeof resetPron === 'function') resetPron();
+  if (typeof setPronMic === 'function') setPronMic(false);
+  $('pMicStatus').classList.remove('live');
+}
+
+/* Levenshtein orqali so'z-ma-so'z taqqoslash (yumshoq baholash) */
+function evaluatePronunciation(spoken) {
+  const expected = normalize(currentPractice.tr).split(' ');
+  const got = normalize(spoken).split(' ').filter(Boolean);
+  if (!got.length) {
+    return { overall: 0, wordRes: expected.map(w => ({ w, ok: false, best: 0 })), got, empty: true };
+  }
+  const wordRes = expected.map(w => {
+    let best = 0;
+    for (const g of got) best = Math.max(best, similarity(w, g));
+    return { w, ok: best >= 0.35, best };
+  });
+  const matched = wordRes.filter(x => x.ok).length;
+  const wordScore = matched / expected.length;
+  const sentSim = similarity(expected.join(' '), got.join(' '));
+  const lenRatio = Math.min(1, got.length / expected.length);
+  const overall = Math.round((wordScore * 0.6 + sentSim * 0.25 + lenRatio * 0.15) * 100);
+  return { overall, wordRes, got, empty: false };
+}
+
+function renderScore(res) {
+  $('scoreBlock').classList.remove('hidden');
+  $('scoreNum').textContent = res.overall + '%';
+  $('scoreFill').style.width = res.overall + '%';
+  let msg, color;
+  if (res.overall >= 85) { msg = "Ajoyib talaffuz! Turkcha talaffuzingiz juda yaxshi."; color = "#7ceba8"; }
+  else if (res.overall >= 60) { msg = "Yaxshi, lekin bir nechta so'zni takomillashtirish kerak."; color = "#ffe08a"; }
+  else if (res.overall >= 35) { msg = "Yaxshi urinish! Qizil so'zlarga e'tibor bering va qayta urinib ko'ring."; color = "#ffb84d"; }
+  else { msg = "Qayta urinib ko'ring. Oldin namunani tinglang, keyin sekin o'qing."; color = "#ff9d92"; }
+  const m = $('scoreMsg');
+  m.style.color = color;
+  m.textContent = msg;
+
+  const wc = $('wordsCompare');
+  wc.innerHTML = '';
+  res.wordRes.forEach(r => {
+    const span = document.createElement('div');
+    span.className = 'w ' + (r.ok ? 'good' : 'bad');
+    span.textContent = r.w + (r.ok ? ' ✓' : ' ✗');
+    wc.appendChild(span);
+  });
+  $('recognizedText').textContent = res.got.length ? res.got.join(' ') : "(ovoz aniqlanmadi)";
+}
+
+const pMicBtn = $('pMicBtn'), pMicStatus = $('pMicStatus'), pInterim = $('pInterim');
+let pronListening = false;
+let pronFinalBuffer = [];
+let pronHeard = false;
+let silenceTimer = null;
+
+function setPronMic(active) {
+  pronListening = active;
+  pMicBtn.classList.toggle('listening', active);
+  pMicBtn.textContent = active ? "Tinglash" : "Mikrofon";
+  if (active) { pMicStatus.classList.add('live'); }
+  else { pMicStatus.classList.remove('live'); }
+}
+
+function resetPron() {
+  clearTimeout(silenceTimer);
+  pronFinalBuffer = [];
+  pronHeard = false;
+  if (pRec) { try { pRec.stop(); } catch (e) {} }
+}
+
+function evalPracticeNow() {
+  const spoken = pronFinalBuffer.join(' ').trim();
+  if (!spoken) {
+    pMicStatus.textContent = pronHeard ? "Ovoz aniqlanmadi. Sekin va aniq takror o'qing." : "Avval iborani ovoz chiqarib o'qing.";
+    pMicStatus.classList.remove('live');
+    return;
+  }
+  pMicStatus.textContent = "Baholanyapti...";
+  pMicStatus.classList.remove('live');
+  renderScore(evaluatePronunciation(spoken));
+}
+
+function pronMic() {
+  if (!currentPractice) { pMicStatus.textContent = "Avval yuqoridan bir ibora tanlang."; return; }
+  if (pronListening) { if (pRec) { try { pRec.stop(); } catch (e) {} } return; }
+
+  if (!pRec) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { pMicStatus.textContent = "Bu brauzer ovozni tanib olishni qo'llab-quvvatlamaydi. Chrome/Edge'ni ishlating."; return; }
+    pRec = new SR();
+    pRec.lang = 'tr-TR';
+    pRec.continuous = true;
+    pRec.interimResults = true;
+    pRec.maxAlternatives = 5;
+    pRec.onresult = (e) => {
+      let interim = '';
+      let heard = false;
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal) {
+          let bestAlt = res[0];
+          let bestScore = -1;
+          for (const alt of res) {
+            const sc = evaluatePronunciation(alt.transcript).overall;
+            if (sc > bestScore) { bestScore = sc; bestAlt = alt; }
+          }
+          pronFinalBuffer.push(bestAlt.transcript);
+          heard = true;
+        }
+        else interim += res[0].transcript;
+      }
+      if (interim) { pInterim.textContent = interim; pInterim.classList.add('live'); heard = true; }
+      else { pInterim.textContent = ''; pInterim.classList.remove('live'); }
+      if (heard) {
+        pronHeard = true;
+        clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(() => { if (pRec) pRec.stop(); }, 1800);
+      }
+    };
+    pRec.onerror = (e) => {
+      let msg = "Xatolik yuz berdi.";
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') msg = "Mikrofonga ruxsat berilmadi. Brauzer sozlamalarida ruxsat bering.";
+      else if (e.error === 'no-speech') msg = "Ovoz eshitilmadi. Yana urinib ko'ring.";
+      else if (e.error === 'network') msg = "Internet muammosi — ovozni tanib olish onlayn ishlaydi.";
+      pMicStatus.textContent = msg;
+      setPronMic(false);
+    };
+    pRec.onend = () => {
+      setPronMic(false);
+      clearTimeout(silenceTimer);
+      if (pronHeard) evalPracticeNow();
+    };
+  }
+
+  clearTimeout(silenceTimer);
+  pronFinalBuffer = [];
+  pronHeard = false;
+  setPronMic(true);
+  pMicStatus.textContent = "Eshityapman... iborani sekin va aniq o'qing (gapingiz tugagach, o'zi baholaydi)";
+  pInterim.textContent = "";
+  try { pRec.start(); } catch (e) { /* allaqachon ishlayapti */ }
+}
+pMicBtn.addEventListener('click', pronMic);
+
+/* ============================================================
+   DARSLAR (LESSONS)
+============================================================ */
+let currentWordDay = '';
+function initLessons() {
+  const catGrid = $('catGrid');
+  LESSONS.forEach((cat, i) => {
+    const b = document.createElement('button');
+    b.className = 'cat-btn' + (i === 0 ? ' active' : '');
+    b.innerHTML = '<div class="c-tr">' + cat.tr + '</div><div class="c-uz">' + cat.uz + ' — ' + cat.items.length + ' so\'z</div>';
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderVocab(cat);
+    });
+    catGrid.appendChild(b);
+  });
+  renderVocab(LESSONS[0]);
+
+  const all = LESSONS.flatMap(c => c.items);
+  const pick = rand(all);
+  currentWordDay = pick.tr;
+  $('wordDay').textContent = pick.tr + ' — ' + pick.phon;
+  $('wordDayUz').textContent = pick.uz;
+}
+
+function renderVocab(cat) {
+  const box = $('vocabBox');
+  box.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'vocab';
+  cat.items.forEach(item => {
+    const d = document.createElement('div');
+    d.className = 'v-item';
+    d.innerHTML =
+      '<div class="tr"></div>' +
+      '<div class="phon"></div>' +
+      '<div class="uz"></div>' +
+      '<button class="listen">eshtish ▶</button>';
+    d.querySelector('.tr').textContent = item.tr;
+    d.querySelector('.phon').textContent = '/' + item.phon + '/';
+    d.querySelector('.uz').textContent = item.uz;
+    d.querySelector('.listen').addEventListener('click', () => speakText(item.tr));
+    grid.appendChild(d);
+  });
+  box.appendChild(grid);
+}
+
+/* ============================================================
+   MASHQ (QUIZ)
+============================================================ */
+let quiz = [], quizIdx = 0, quizCorrect = 0;
+
+function makeQuiz() {
+  quiz = [];
+  const all = LESSONS.flatMap(c => c.items);
+  const used = new Set();
+  while (quiz.length < Math.min(10, all.length)) {
+    const pick = rand(all);
+    if (used.has(pick.tr)) continue;
+    used.add(pick.tr);
+    quiz.push(pick);
+  }
+  quizIdx = 0; quizCorrect = 0;
+  showQuestion();
+}
+function showQuestion() {
+  if (quizIdx >= quiz.length) {
+    $('quizQ').textContent = "Mashq tugadi!";
+    $('quizHint').textContent = "Natija: " + quizCorrect + " / " + quiz.length;
+    $('quizProgress').textContent = "Tayyor";
+    $('quizOpts').innerHTML = '';
+    $('quizResult').textContent = quizCorrect / quiz.length >= 0.7 ? "Ajoyib natija! Davom eting." : "Yaxshi urinish, yana mashq qiling.";
+    $('quizNext').textContent = "Qayta boshlash";
+    return;
+  }
+  const q = quiz[quizIdx];
+  $('quizQ').textContent = q.tr;
+  $('quizHint').textContent = "Uzbekcha ma'nosini tanlang";
+  $('quizProgress').textContent = "Savol " + (quizIdx + 1) + " / " + quiz.length;
+  $('quizScore').textContent = "To'g'ri: " + quizCorrect;
+  $('quizResult').textContent = '';
+  $('quizNext').textContent = "Keyingi savol";
+  $('quizNext').disabled = true;
+
+  const all = LESSONS.flatMap(c => c.items);
+  const opts = [q.uz];
+  while (opts.length < 4) {
+    const w = rand(all).uz;
+    if (!opts.includes(w)) opts.push(w);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const box = $('quizOpts');
+  box.innerHTML = '';
+  opts.forEach(opt => {
+    const b = document.createElement('button');
+    b.textContent = opt;
+    b.addEventListener('click', () => {
+      const btns = box.querySelectorAll('button');
+      btns.forEach(x => x.disabled = true);
+      if (opt === q.uz) {
+        b.classList.add('correct');
+        quizCorrect++;
+        $('quizResult').style.color = '#7ceba8';
+        $('quizResult').textContent = "To'g'ri! ✓";
+      } else {
+        b.classList.add('wrong');
+        const right = Array.from(btns).find(x => x.textContent === q.uz);
+        right.classList.add('correct');
+        $('quizResult').style.color = '#ff9d92';
+        $('quizResult').textContent = "Xato. To'g'ri javob: " + q.uz;
+      }
+      $('quizScore').textContent = "To'g'ri: " + quizCorrect;
+      $('quizNext').disabled = false;
+      speakText(q.tr);
+    });
+    box.appendChild(b);
+  });
+}
+$('quizNext').addEventListener('click', () => {
+  quizIdx++;
+  showQuestion();
+});
+
+/* ============================================================
+   KUNLIK SO'ZLAR (DAILY WORDS) + 20:00 TOPSHIRIG'I
+============================================================ */
+const DAILY_BANK = [
+  { tr: "Merhaba", uz: "Salom", sent: "Merhaba! Nasılsın?" },
+  { tr: "Günaydın", uz: "Xayrli tong", sent: "Günaydın, bugün güzel bir gün." },
+  { tr: "Nasılsın", uz: "Qandaysan", sent: "Nasılsın bugün?" },
+  { tr: "Teşekkür ederim", uz: "Rahmat", sent: "Teşekkür ederim, yardımın için." },
+  { tr: "Evet", uz: "Ha", sent: "Evet, haklısın." },
+  { tr: "Hayır", uz: "Yo'q", sent: "Hayır, bugün gitmiyorum." },
+  { tr: "Lütfen", uz: "Iltimos", sent: "Lütfen kapıyı kapat." },
+  { tr: "Özür dilerim", uz: "Kechirasiz", sent: "Özür dilerim, geç kaldım." },
+  { tr: "Anne", uz: "Ona", sent: "Anne, beni özledin mi?" },
+  { tr: "Baba", uz: "Ota", sent: "Baba, yardım eder misin?" },
+  { tr: "Kardeş", uz: "Birodar", sent: "Kardeş, bu akşam neredesin?" },
+  { tr: "Aile", uz: "Oila", sent: "Aile çok önemlidir." },
+  { tr: "Ev", uz: "Uy", sent: "Ev çok büyük." },
+  { tr: "Okul", uz: "Maktab", sent: "Okul saat dokuzda başlar." },
+  { tr: "Öğretmen", uz: "O'qituvchi", sent: "Öğretmen sınıfa girdi." },
+  { tr: "Öğrenci", uz: "Talaba", sent: "Öğrenci soru sordu." },
+  { tr: "Kitap", uz: "Kitob", sent: "Kitap çok ilginç." },
+  { tr: "Arkadaş", uz: "Do'st", sent: "Arkadaş beni bekliyor." },
+  { tr: "Şehir", uz: "Shahar", sent: "Şehir çok kalabalık." },
+  { tr: "Hava", uz: "Havo", sent: "Hava bugün çok güzel." },
+  { tr: "Güneş", uz: "Quyosh", sent: "Güneş doğuyor." },
+  { tr: "Yağmur", uz: "Yomg'ir", sent: "Yağmur yağıyor." },
+  { tr: "Sıcak", uz: "Issiq", sent: "Hava sıcak." },
+  { tr: "Soğuk", uz: "Sovuq", sent: "Kışın hava soğuk." },
+  { tr: "Su", uz: "Suv", sent: "Su içmek istiyorum." },
+  { tr: "Çay", uz: "Choy", sent: "Çay çok sıcak." },
+  { tr: "Kahve", uz: "Kofe", sent: "Kahve içelim mi?" },
+  { tr: "Ekmek", uz: "Non", sent: "Ekmek al, lütfen." },
+  { tr: "Yemek", uz: "Ovqat", sent: "Yemek hazır." },
+  { tr: "Elma", uz: "Olma", sent: "Elma çok tatlı." },
+  { tr: "Pazartesi", uz: "Dushanba", sent: "Pazartesi iş var." },
+  { tr: "Cuma", uz: "Juma", sent: "Cuma namaza gideceğim." },
+  { tr: "Pazar", uz: "Yakshanba", sent: "Pazar pikniğe gideceğiz." },
+  { tr: "Saat", uz: "Soat", sent: "Saat kaç?" },
+  { tr: "Bugün", uz: "Bugun", sent: "Bugün hava yağmurlu." },
+  { tr: "Yarın", uz: "Ertaga", sent: "Yarın okul var." },
+  { tr: "Gitmek", uz: "Bormoq", sent: "Ben eve gitmek istiyorum." },
+  { tr: "Gelmek", uz: "Kelmoq", sent: "Bize gelmek ister misin?" },
+  { tr: "Konuşmak", uz: "Gapirmoq", sent: "Türkçe konuşmak istiyorum." },
+  { tr: "Okumak", uz: "O'qimoq", sent: "Kitap okumak güzel." },
+  { tr: "Yazmak", uz: "Yozmoq", sent: "Mektup yazmak kolay değil." },
+  { tr: "Dinlemek", uz: "Tinglamoq", sent: "Müzik dinlemek keyifli." },
+  { tr: "Sevmek", uz: "Sevmoq", sent: "Seni sevmek istiyorum." },
+  { tr: "İstiyorum", uz: "Xohlayman", sent: "Ben çay istiyorum." },
+  { tr: "Biliyorum", uz: "Bilaman", sent: "Cevabı biliyorum." },
+  { tr: "Bilmiyorum", uz: "Bilmayman", sent: "Bu kelimeyi bilmiyorum." },
+  { tr: "Alışveriş", uz: "Xarid", sent: "Alışveriş yapmayı seviyorum." },
+  { tr: "Fiyat", uz: "Narx", sent: "Fiyat çok yüksek." },
+  { tr: "Ucuz", uz: "Arzon", sent: "Bu pantolon ucuz." },
+  { tr: "Pahalı", uz: "Qimmat", sent: "Bu saat pahalı." },
+  { tr: "Doktor", uz: "Shifokor", sent: "Doktor saat üçte gelir." },
+  { tr: "İlaç", uz: "Dori", sent: "İlaç çok acı." },
+  { tr: "Mutlu", uz: "Baxtli", sent: "Mutlu bir gün geçirdim." },
+  { tr: "Üzgün", uz: "Xafa", sent: "Üzgün görünüyorsun." },
+  { tr: "Güzel", uz: "Chiroyli", sent: "Bu elbise çok güzel." },
+  { tr: "Tatil", uz: "Ta'til", sent: "Tatil başladı." }
+];
+const DAILY_COUNT = 8;
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function dayIndex() { return Math.floor(Date.now() / 86400000); }
+function wordsForDay(ix) {
+  const start = (ix * DAILY_COUNT) % DAILY_BANK.length;
+  const arr = [];
+  for (let i = 0; i < DAILY_COUNT; i++) arr.push(DAILY_BANK[(start + i) % DAILY_BANK.length]);
+  return arr;
+}
+function getDailyWords() {
+  const tk = todayKey();
+  try {
+    const saved = JSON.parse(localStorage.getItem('daily_words') || 'null');
+    if (saved && saved.date === tk && saved.words) return saved.words;
+  } catch (e) {}
+  const words = wordsForDay(dayIndex());
+  localStorage.setItem('daily_words', JSON.stringify({ date: tk, words }));
+  return words;
+}
+
+function renderDaily() {
+  const words = getDailyWords();
+  const box = $('dailyWordsBox');
+  box.innerHTML = '';
+  words.forEach(w => {
+    const d = document.createElement('div');
+    d.className = 'v-item';
+    d.innerHTML = '<div class="tr"></div><div class="uz"></div><button class="listen">eshitish</button>';
+    d.querySelector('.tr').textContent = w.tr;
+    d.querySelector('.uz').textContent = w.uz;
+    d.querySelector('.listen').addEventListener('click', () => speakText(w.tr));
+    box.appendChild(d);
+  });
+  $('dailyHint').textContent = "Ertaga yangi " + DAILY_COUNT + " so'z keladi. Har kuni shu so'zlarni yodlang! Suhbatda 'so'zlar' deb yozsangiz ham ko'rsatiladi.";
+  renderAssign();
+}
+
+function renderAssign() {
+  const tk = todayKey();
+  const key = 'assign_' + tk;
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+  if (data && data.given) {
+    $('assignStatus').textContent = "Bugungi topshiriq berildi (20:00). Gaplaringizni yozib yuboring!";
+    $('assignContent').classList.remove('hidden');
+    const words = data.words.map(w => w.tr).join(', ');
+    $('assignTask').innerHTML = '<strong>Türkçe:</strong> "İyi akşamlar Suxrobbek! Bugünün kelimeleri: <em>' + words + '</em>. Bunlarla 5 Türkçe cümle kur ve gönder. Cümlelerini değerlendireceğim."<br><br><strong>O\'zbekcha:</strong> "Xayrli kech Suxrobbek! Bugungi so\'zlar: ' + words + '. Shu so\'zlar bilan 5 ta turkcha gap tuzing va yuboring. Gaplaringizni baholayman."';
+  } else {
+    $('assignStatus').textContent = "Topshiriq har kuni soat 20:00 da beriladi. Hozircha bugungi so'zlarni yodlab turing. (Sahifa 20:00 da ochiq bo'lsa yoki undan keyin ochilsa — avtomatik chiqadi)";
+    $('assignContent').classList.add('hidden');
+  }
+}
+
+function giveAssignment() {
+  const tk = todayKey();
+  const key = 'assign_' + tk;
+  try {
+    const done = JSON.parse(localStorage.getItem(key) || 'null');
+    if (done && done.given) return;
+  } catch (e) {}
+  const words = getDailyWords();
+  localStorage.setItem(key, JSON.stringify({ given: true, words, date: tk }));
+  const trWords = words.map(w => w.tr).join(', ');
+  addMsg('bot',
+    "İyi akşamlar Suxrobbek! Bugünün kelimeleri: " + trWords + ". Bunlarla 5 Türkçe cümle kur ve gönder. Cümlelerini değerlendireceğim.",
+    "Xayrli kech Suxrobbek! Bugungi so'zlar: " + words.map(w => w.uz).join(', ') + ". Shu so'zlar bilan 5 ta turkcha gap tuzing va yuboring. Gaplaringizni baholayman.",
+    true);
+  botSpeak("İyi akşamlar Suxrobbek! Bugünün kelimeleriyle beş Türkçe cümle kur ve gönder.", "Xayrli kech Suxrobbek! Bugungi so'zlar bilan beshta turkcha gap tuzing va yuboring.");
+  renderAssign();
+  addMsg('bot', "Cümlelerinizi aşağıdaki yazma kutusuna veya suhbatga yazabilirsiniz. 'Topshiriq' yazarsanız takror ko'rsataman.", "Gaplaringizni quyidagi yozish maydoniga yoki suhbatga yozishingiz mumkin. 'Topshiriq' desangiz yana ko'rsataman.", false);
+}
+
+function checkAssignmentTimer() {
+  const now = new Date();
+  if (now.getHours() >= 20) giveAssignment();
+}
+
+function evaluateAssignment(text) {
+  const tk = todayKey();
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem('assign_' + tk) || 'null'); } catch (e) {}
+  if (!data || !data.words) { $('assignResult').textContent = "Bugungi topshiriq hali berilmagan."; return; }
+  const norm = normalize(text);
+  const used = [];
+  const missed = [];
+  data.words.forEach(w => {
+    if (norm.includes(normalize(w.tr))) used.push(w.tr);
+    else missed.push(w.tr);
+  });
+  const sentences = text.trim().split(/[.!?]\s+|\n+/).filter(s => s.trim().length > 2);
+  let msg = '<strong>Natija:</strong> ' + sentences.length + ' ta gap, ' + used.length + '/' + data.words.length + ' so\'z ishlatildi.<br>';
+  msg += used.length ? '<span style="color:#7ceba8">Ishlatilgan: ' + used.join(', ') + '</span><br>' : '';
+  msg += missed.length ? '<span style="color:#ff9d92">Ishlatilmagan: ' + missed.join(', ') + '</span>' : '';
+  msg += used.length === data.words.length ? '<br><span style="color:#7ceba8">Ajoyib! Barcha so\'zlarni ishlatdingiz. Suxrobbek maqtaydi!</span>' : '<br>Ishlatilmagan so\'zlarni ham gaplaringizga qo\'shing!';
+  $('assignResult').innerHTML = msg;
+}
+
+$('assignSend').addEventListener('click', () => {
+  const t = $('assignText').value.trim();
+  if (!t) { $('assignResult').textContent = "Avval gaplaringizni yozing."; return; }
+  const tk = todayKey();
+  try {
+    const data = JSON.parse(localStorage.getItem('assign_' + tk) || 'null');
+    if (data && data.given) { localStorage.setItem('assign_' + tk + '_done', JSON.stringify({ text: t, time: new Date().toISOString() })); }
+  } catch (e) {}
+  addMsg('user', t, null, false);
+  evaluateAssignment(t);
+  addMsg('bot', "Cümlelerinizi aldım Suxrobbek! Yukarıdaki sonuca bakabilirsiniz. Daha iyi cümleler için örnekleri dinleyebilirsiniz.", "Gaplaringizni oldim Suxrobbek! Yuqoridagi natijaga qarashingiz mumkin. Yaxshi gaplar uchun namunalarni eshitishingiz mumkin.", false);
+  $('assignText').value = '';
+});
+
+/* ============================================================
+   HAFTALIK TEST (30 savol, turkcha)
+============================================================ */
+let wtQ = [], wtIdx = 0, wtCorrect = 0, wtSeconds = 0, wtTimer = null;
+
+function weeklyPool() {
+  const base = dayIndex();
+  const set = new Map();
+  for (let d = 0; d < 7; d++) wordsForDay(base - d).forEach(w => set.set(w.tr, w));
+  return Array.from(set.values());
+}
+function trEq(a, b) {
+  const n = s => s
+    .replace(/İ/g, 'i').replace(/ı/g, 'i').replace(/ö/g, 'o')
+    .replace(/ü/g, 'u').replace(/ç/g, 'c').replace(/ş/g, 's').replace(/ğ/g, 'g')
+    .toLowerCase()
+    .replace(/[.,!?;:"']/g, '');
+  return n(a) === n(b);
+}
+function buildWTQuestion(word, pool) {
+  const others = pool.filter(x => x.tr !== word.tr);
+  const opts = [word.tr];
+  while (opts.length < 4 && others.length) {
+    const o = others[Math.floor(Math.random() * others.length)];
+    if (!opts.includes(o.tr)) opts.push(o.tr);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const tokens = word.sent.split(' ');
+  const wt = word.tr.split(' ');
+  let replaced = false;
+  for (let i = 0; i <= tokens.length - wt.length; i++) {
+    let match = true;
+    for (let j = 0; j < wt.length; j++) {
+      if (trEq(tokens[i + j], wt[j])) continue;
+      match = false;
+      break;
+    }
+    if (match) {
+      tokens.splice(i, wt.length, '______');
+      replaced = true;
+      break;
+    }
+  }
+  return { sent: tokens.join(' '), correct: word.tr, opts };
+}
+function buildWeeklyTest() {
+  const pool = weeklyPool();
+  wtQ = [];
+  const used = new Set();
+  let guard = 0;
+  while (wtQ.length < 30 && guard < 2000) {
+    guard++;
+    const w = pool[Math.floor(Math.random() * pool.length)];
+    if (used.has(w.tr)) continue;
+    used.add(w.tr);
+    wtQ.push(buildWTQuestion(w, pool));
+  }
+  wtIdx = 0; wtCorrect = 0; wtSeconds = 0;
+}
+function showWT() {
+  if (wtIdx >= wtQ.length) {
+    clearInterval(wtTimer);
+    $('wtQ').textContent = "Test bitti / Test tamam!";
+    const pct = Math.round((wtCorrect / wtQ.length) * 100);
+    $('wtHint').textContent = "Natija: " + wtCorrect + " / " + wtQ.length + " (" + pct + "%) — vaqt: " + Math.floor(wtSeconds / 60) + ":" + String(wtSeconds % 60).padStart(2, '0');
+    $('wtProgress').textContent = "Tayyor";
+    $('wtOpts').innerHTML = '';
+    $('wtResult').textContent = pct >= 80 ? "Ajoyib natija, Suxrobbek! Turkchangiz rivojlanmoqda." : pct >= 50 ? "Yaxshi urinish! Yana mashq qiling." : "So'zlarni yodlab, qayta urinib ko'ring.";
+    $('wtNext').textContent = "Qayta boshlash";
+    $('wtNext').disabled = false;
+    return;
+  }
+  const q = wtQ[wtIdx];
+  $('wtQ').textContent = q.sent;
+  $('wtHint').textContent = "Bo'sh joyga mos so'zni tanlang (turkcha)";
+  $('wtProgress').textContent = "Savol " + (wtIdx + 1) + " / 30";
+  $('wtScore').textContent = "To'g'ri: " + wtCorrect;
+  $('wtResult').textContent = '';
+  $('wtNext').textContent = "Keyingi savol";
+  $('wtNext').disabled = true;
+  const box = $('wtOpts');
+  box.innerHTML = '';
+  q.opts.forEach(opt => {
+    const b = document.createElement('button');
+    b.textContent = opt;
+    b.addEventListener('click', () => {
+      box.querySelectorAll('button').forEach(x => x.disabled = true);
+      if (opt === q.correct) {
+        b.classList.add('correct');
+        wtCorrect++;
+        $('wtResult').style.color = '#7ceba8';
+        $('wtResult').textContent = "Doğru! ✓";
+      } else {
+        b.classList.add('wrong');
+        const right = Array.from(box.querySelectorAll('button')).find(x => x.textContent === q.correct);
+        right.classList.add('correct');
+        $('wtResult').style.color = '#ff9d92';
+        $('wtResult').textContent = "Yanlış. Doğru cevap: " + q.correct;
+      }
+      $('wtScore').textContent = "To'g'ri: " + wtCorrect;
+      $('wtNext').disabled = false;
+    });
+    box.appendChild(b);
+  });
+}
+$('wtBegin').addEventListener('click', () => {
+  $('wtStart').classList.add('hidden');
+  $('wtBody').classList.remove('hidden');
+  buildWeeklyTest();
+  showWT();
+  clearInterval(wtTimer);
+  wtTimer = setInterval(() => { wtSeconds++; $('wtTimer').textContent = Math.floor(wtSeconds / 60) + ":" + String(wtSeconds % 60).padStart(2, '0'); }, 1000);
+});
+$('wtNext').addEventListener('click', () => {
+  wtIdx++;
+  showWT();
+});
+
+/* ============================================================
+   CHAT MATN KIRITISH + KOMANDALAR
+============================================================ */
+const chatInput = $('chatInput');
+function sendText() {
+  const t = chatInput.value.trim();
+  if (!t) return;
+  chatInput.value = '';
+  handleUserText(t);
+}
+$('sendBtn').addEventListener('click', sendText);
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendText(); });
+
+/* Komandalar: test / so'zlar / topshiriq */
+function switchTab(name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  $(name).classList.add('active');
+}
+
+/* ============================================================
+   ISHGA TUSHIRISH
+============================================================ */
+initLessons();
+makeQuiz();
+renderDaily();
+checkAssignmentTimer();
+setInterval(checkAssignmentTimer, 30000);
+
+/* Dastlabki salom */
+window.addEventListener('error', e => {
+  const b = document.createElement('div');
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#ff5252;color:#fff;padding:10px 14px;font-size:13px;z-index:9999;';
+  b.textContent = 'Xato: ' + (e.message || e.error);
+  document.body.appendChild(b);
+});
+
+setTimeout(() => {
+  addMsg('bot', "Merhaba! Benim adım Suxrobbek. Sana Türkçe öğreteceğim. Aşağıdan yazarak ya da mikrofonla konuşabilirsin. Her gün 8 kelime veririm, saat 20:00'de cümle ödevi gelir, hafta sonu 30 soruluk test yaparız!", "Salom! Mening ismim Suxrobbek. Senga turk tilini o'rgataman. Pastdan yozib yoki mikrofon bilan gaplashishing mumkin. Har kuni 8 ta so'z beraman, soat 20:00 da gap topshirig'i keladi, hafta oxirida 30 savollik test qilamiz!", true);
+  botSpeak("Merhaba! Benim adım Suxrobbek. Sana Türkçe öğreteceğim!", "Salom! Mening ismim Suxrobbek. Senga turk tilini o'rgataman!");
+}, 150);
+
+/* Voices yuklanganda tanlash uchun */
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+}
+
+/* PWA service worker registratsiyasi */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
