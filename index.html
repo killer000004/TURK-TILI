@@ -1187,8 +1187,55 @@ function makeRecognizer(lang, onFinal, onInterim, onStatus) {
 const micBtn = $('micBtn'), micStatus = $('micStatus'), interim = $('interim');
 let chatListening = false;
 
+/* Capacitor (Android ilova) SpeechRecognition pligini */
+function capSR() {
+  return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition) || null;
+}
+
+async function capChatMic() {
+  const SR = capSR();
+  const lang = chatRecLang();
+  try {
+    const perm = await SR.checkPermissions();
+    if (!perm || perm.speechRecognition !== 'granted') {
+      const req = await SR.requestPermissions();
+      if (!req || req.speechRecognition !== 'granted') {
+        micStatus.textContent = "Mikrofon ruxsati berilmadi. Sozlamalarda ruxsat bering.";
+        return;
+      }
+    }
+    chatListening = true;
+    micBtn.classList.add('listening');
+    micBtn.textContent = "Tinglash";
+    micStatus.classList.add('live');
+    micStatus.textContent = "Eshityapman... gapiring";
+    interim.textContent = "";
+    const res = await SR.start({ language: lang, maxResults: 5, partialResults: false });
+    chatListening = false;
+    micBtn.classList.remove('listening');
+    micBtn.textContent = "Mikrofon";
+    micStatus.classList.remove('live');
+    const text = (res && res.matches && res.matches.join(' ')) || '';
+    if (text) { micStatus.textContent = "Tinglash tugadi."; handleUserText(text); }
+    else micStatus.textContent = "Ovoz aniqlanmadi. Qayta urinib ko'ring.";
+  } catch (e) {
+    chatListening = false;
+    micBtn.classList.remove('listening');
+    micBtn.textContent = "Mikrofon";
+    micStatus.classList.remove('live');
+    micStatus.textContent = "Ovoz aniqlanmadi. Qayta urinib ko'ring.";
+  }
+}
+
 function chatMic() {
-  if (chatListening) { if (rec) rec.stop(); return; }
+  if (chatListening) {
+    if (rec) rec.stop();
+    const SR = capSR();
+    if (SR) { try { SR.stop(); } catch (e) {} chatListening = false; micBtn.classList.remove('listening'); micBtn.textContent = "Mikrofon"; micStatus.classList.remove('live'); }
+    return;
+  }
+  const SR = capSR();
+  if (SR) { capChatMic(); return; }
   const lang = chatRecLang();
   if (rec && rec.lang !== lang) { try { rec.stop(); } catch (e) {} rec = null; }
   if (!rec) rec = makeRecognizer(lang,
@@ -1336,8 +1383,39 @@ function evalPracticeNow() {
   renderScore(evaluatePronunciation(spoken));
 }
 
+async function capPron() {
+  const SR = capSR();
+  if (!currentPractice) { pMicStatus.textContent = "Avval yuqoridan bir ibora tanlang."; return; }
+  try {
+    const perm = await SR.checkPermissions();
+    if (!perm || perm.speechRecognition !== 'granted') {
+      const req = await SR.requestPermissions();
+      if (!req || req.speechRecognition !== 'granted') {
+        pMicStatus.textContent = "Mikrofon ruxsati berilmadi.";
+        return;
+      }
+    }
+    setPronMic(true);
+    pMicStatus.textContent = "Eshityapman... iborani sekin va aniq o'qing";
+    pInterim.textContent = "";
+    const res = await SR.start({ language: 'tr-TR', maxResults: 5, partialResults: false });
+    setPronMic(false);
+    const spoken = (res && res.matches && res.matches.join(' ')) || '';
+    if (spoken) {
+      pMicStatus.textContent = "Baholanyapti...";
+      renderScore(evaluatePronunciation(spoken));
+    } else {
+      pMicStatus.textContent = "Ovoz aniqlanmadi. Qayta urinib ko'ring.";
+    }
+  } catch (e) {
+    setPronMic(false);
+    pMicStatus.textContent = "Ovoz aniqlanmadi. Qayta urinib ko'ring.";
+  }
+}
+
 function pronMic() {
   if (!currentPractice) { pMicStatus.textContent = "Avval yuqoridan bir ibora tanlang."; return; }
+  if (capSR()) { capPron(); return; }
   if (pronListening) { if (pRec) { try { pRec.stop(); } catch (e) {} } return; }
 
   if (!pRec) {
