@@ -556,7 +556,7 @@ const LESSONS = [
 ];
 
 const PRACTICE = [
-  { tr: "Merhaba! Benim adım Aziz.", uz: "Salom! Mening ismim Aziz." },
+  { tr: "Merhaba! Benim adım Suxrobbek.", uz: "Salom! Mening ismim Suxrobbek." },
   { tr: "Nasılsın?", uz: "Qandaysan?" },
   { tr: "İyiyim, teşekkür ederim.", uz: "Yaxshiman, rahmat." },
   { tr: "Türkçe öğreniyorum.", uz: "Turk tilini o'rganyapman." },
@@ -682,7 +682,7 @@ const EXAM_TOPICS = [
   {
     tr: "Merhaba! Hoş geldiniz. Sınavımıza başlayalım. Kendinizi tanıtır mısınız?",
     uz: "Salom! Xush kelibsiz. Imtihonimizni boshlaymiz. O'zingizni tanishtira olasizmi?",
-    sample: { tr: "Merhaba, benim adım Aziz. Ben Özbekistanlıyım. Yirmi yaşındayım ve öğrenciyim.", uz: "Salom, mening ismim Aziz. Men o'zbekistonlikman. Yigirma yoshdaman va talabaman." },
+    sample: { tr: "Merhaba, benim adım Suxrobbek. Ben Özbekistanlıyım. Yirmi yaşındayım ve öğrenciyim.", uz: "Salom, mening ismim Suxrobbek. Men o'zbekistonlikman. Yigirma yoshdaman va talabaman." },
     tip: "Maslahat: 'Benim adım...' — ismim..., 'Ben...ım' — men...man (masalan: Ben öğrenciyim — men talabaman)."
   },
   {
@@ -897,7 +897,11 @@ function botSpeak(tr, uz) {
   if (!('speechSynthesis' in window)) return;
   const text = botLang === 'uz' ? (uz || tr) : tr;
   if (botLang === 'uz') { uzSpeak(text); return; }
-  gTTSSpeak(text, 'tr', () => uzSpeak(tr));
+  if (bestVoice('tr')) {
+    gTTSSpeak(text, 'tr', () => sysSpeak(tr, 'tr-TR', 0.9));
+  } else {
+    gTTSSpeak(text, 'tr', () => {});
+  }
 }
 
 /* O'zbekcha so'zlarni turkcha ekvivalentiga o'giradi (bot tushunishi uchun) */
@@ -1010,7 +1014,7 @@ function botReply(input) {
   const tt = normalize(uzToTr(input));
   let ctx = "";
   if (/(senin adın|adın ne|ismin|isming)/.test(t + ' ' + tt)) {
-    ctx = " (Menga o'z ismingni ayt — masalan: 'Benim adım Aziz')";
+    ctx = " (Menga o'z ismingni ayt — masalan: 'Benim adım Suxrobbek')";
   }
   for (const r of BOT) {
     if (r.kw.some(k => t.includes(k) || tt.includes(k))) {
